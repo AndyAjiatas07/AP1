@@ -20,8 +20,8 @@
                                     actionListener="#{indexController.cargarDatos}"/>
                         <!--                        boton para agregar un nuevo Libro-->
                         <p:menuitem value="Nuevo Libro" icon="pi pi-fw pi-plus"
-                        sectionListener="#{indexController.agregarLibro}"
-                        update=":formulario-libros.ventana-libro @this"
+                        actionListener="#{indexController.agregarLibro}"
+                        update=":formulario-libros:ventana-libro @this"
                                     oncomplete="PF('ventanaModalLibro').show()"
                         />
 
@@ -65,27 +65,31 @@
                             <p:commandButton value="Editar" icon="pi pi-pencil"
                                              update=":formulario-modal:ventana-libro"
                                              process="@this"
-                                             oncomplete="PF('ventanaModelLibro').show()"
+                                             oncomplete="PF('ventanaModalLibro').show()"
                                              class="ui-button-primary"
                                              style="margin-right:.5rem">
-                            <f:setProperyActionListener
+                            <f:setPropertyActionListener
                             value="#{libro}"
                             target="#{indexController.libroSeleccionado}"/>
 
                             </p:commandButton>
 
-                        <p:commandButton value="Eliminar"
-                                         icon="pi pi-trash"
-                                         class="ui-button-danger">
+                            <p:commandButton value="Eliminar"
+                                             icon="pi pi-trash"
+                                             class="ui-button-danger"
+                                             action="#{indexController.eliminarLibro}"
+                                             update=":formulario-libros:tabla-libros :formulario-libros:mensaje-emergente">
+                                <f:setPropertyActionListener value="#{libro}"
+                                                             target="#{indexController.libroSeleccionado}" />
+                            </p:commandButton>
 
-                        </p:commandButton>
                         </p:column>
                     </p:dataTable>
                 </div>
 
             </h:form>
             <h:form id="formulario-modal">
-                <p:dialog header="Detalle Libros" showEffecet="fade" modal="true" widgetVar="ventanaModalLibro" responsive="true">
+                <p:dialog header="Detalle Libros" showEffect="fade" modal="true" widgetVar="ventanaModalLibro" responsive="true">
                     <p:outputPanel id="ventana-libro" class="ui-fluid">
                         <div class="field">
                             <p:outputLabel for="titulo">Titulo</p:outputLabel>
@@ -118,12 +122,15 @@
                                          required="true" />
                         </div>
                     </p:outputPanel>
-                    <f:fecet name="footer">
-                        <p:commandButton value="Guardar" icon="pi pi-check"
-                        actionListener="#{indexController.guardarLibro}"
-                        process="ventana-libro @this"
+                    <f:facet name="footer">
+                        <p:commandButton value="Guardar"
+                                         icon="pi pi-check"
+                                         actionListener="#{indexController.guardarLibro}"
+                                         process="ventana-libro @this"
+                                         update=":formulario-libros:tabla-libros :formulario-libros:mensaje-emergente"
+                                         oncomplete="PF('ventanaModalLibro').hide()"
                         />
-                    </f:fecet>
+                    </f:facet>
                 </p:dialog>
 
             </h:form>

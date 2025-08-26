@@ -42,8 +42,8 @@ public class IndexController {
     public void agregarLibro(){
         this.libroSeleccionado = new Libro();
     }
-    public void guardarCliente(){
-        logger.info("Cliente a guardar" + this.libroSeleccionado);
+    public void guardarLibro(){
+        logger.info("Libro a guardar" + this.libroSeleccionado);
         //agregar
         if (this.libroSeleccionado.getCodigoLibro()==null){
             this.libroService.guardarLibro(this.libroSeleccionado);
@@ -57,13 +57,13 @@ public class IndexController {
             FacesContext.getCurrentInstance().addMessage(null,new FacesMessage("Libro actualizado"));
         }
         //ocultar la ventana modal
-        PrimeFaces.current().executeScript("PF('ventanaModalLibro').hide");
+        PrimeFaces.current().executeScript("PF('ventanaModalLibro').hide()");
         //actualizar tabla utilizada tecnologica incorporada - AJAX
         PrimeFaces.current().ajax().update("formulario-libros:mensaje-emergente","formulario-libros:tabla-libros");
-        //Limpiar el objeto cliente seleccionado
+        //Limpiar el objeto libro seleccionado
         this.libroSeleccionado=null;
     }
-    public void eliminarCliente(){
+    public void eliminarLibro(){
         logger.info("Libro a eliminar" +this.libroSeleccionado);
         this.libroService.eliminarLibro(this.libroSeleccionado);
         //eliminar el registro de la lista de Libros
@@ -73,6 +73,6 @@ public class IndexController {
         FacesContext.getCurrentInstance().addMessage(
                 null,new FacesMessage("Libro eliminado"));
         PrimeFaces.current().ajax().update("formulario-libros:mensaje-emergente",
-                "formulario-libros:tabla-libros");
+                                                        "formulario-libros:tabla-libros");
     }
  }
