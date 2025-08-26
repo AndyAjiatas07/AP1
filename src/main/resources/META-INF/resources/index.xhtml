@@ -3,9 +3,131 @@
         xmlns:f="http://xmlns.jcp.org/jsf/core"
         xmlns:p="http://primefaces.org/ui">
     <h:head>
-        <title>Registro cliente</title>
+        <title>Registro Libro</title>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css"/>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex/themes/primeone-dark.css"/>
     </h:head>
     <h:body>
-        <p>hola mundo desde sp, jsf</p>
+        <div class="card">
+            <h:form id="formulario-libros">
+                <p:growl id="mensaje-emergente" showDetails="true"/>
+                <!--                barra de menu-->
+                <div class="card">
+                    <p:menubar>
+                        <!--                        boton de actualizar-->
+                        <p:menuitem value="Inicio" icon="pi pi-fw pi-user"
+                                    update=":formulario-libros:tabla-libros"
+                                    actionListener="#{indexController.cargarDatos}"/>
+                        <!--                        boton para agregar un nuevo Libro-->
+                        <p:menuitem value="Nuevo Libro" icon="pi pi-fw pi-plus"
+                        sectionListener="#{indexController.agregarLibro}"
+                        update=":formulario-libros.ventana-libro @this"
+                                    oncomplete="PF('ventanaModalLibro').show()"
+                        />
+
+                    </p:menubar>
+
+                </div>
+                <!--            tabla de libro-->
+                <div class="card">
+                    <p:dataTable value="#{indexController.libros}" var="libro"
+                                 id="tabla-libros" widgetVar="libroTabla">
+                        <f:facet name="header">
+                            <div class="flex justify-content-center flex-wrap
+                                        card-container yellow -container">
+                                <div class="flex align-items-center justify-content-center
+                                            w-20rem h4rem bg-yellow-500 font-bold m-2
+                                            text-gray-900 border-round">
+                                    <h3>Registro de Libros - nexus</h3>
+                                </div>
+                            </div>
+                        </f:facet>
+
+                        <p:column headerText="ID">
+                            <h:outputText value="#{libro.codigoLibro}"/>
+                        </p:column>
+                        <p:column headerText="Titulo">
+                            <h:outputText value="#{libro.titulo}"/>
+                        </p:column>
+                        <p:column headerText="Autor">
+                            <h:outputText value="#{libro.autor}"/>
+                        </p:column>
+                        <p:column headerText="Genero">
+                            <h:outputText value="#{libro.genero}"/>
+                        </p:column>
+                        <p:column headerText="Cantidad">
+                            <h:outputText value="#{libro.cantidad}"/>
+                        </p:column>
+                        <p:column headerText="Ubicacion">
+                            <h:outputText value="#{libro.ubicacion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:commandButton value="Editar" icon="pi pi-pencil"
+                                             update=":formulario-modal:ventana-libro"
+                                             process="@this"
+                                             oncomplete="PF('ventanaModelLibro').show()"
+                                             class="ui-button-primary"
+                                             style="margin-right:.5rem">
+                            <f:setProperyActionListener
+                            value="#{libro}"
+                            target="#{indexController.libroSeleccionado}"/>
+
+                            </p:commandButton>
+
+                        <p:commandButton value="Eliminar"
+                                         icon="pi pi-trash"
+                                         class="ui-button-danger">
+
+                        </p:commandButton>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+
+            </h:form>
+            <h:form id="formulario-modal">
+                <p:dialog header="Detalle Libros" showEffecet="fade" modal="true" widgetVar="ventanaModalLibro" responsive="true">
+                    <p:outputPanel id="ventana-libro" class="ui-fluid">
+                        <div class="field">
+                            <p:outputLabel for="titulo">Titulo</p:outputLabel>
+                            <p:inputText id="titulo"
+                                         value="#{indexController.libroSeleccionado.titulo}"
+                                         required="true" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="autor">Autor</p:outputLabel>
+                            <p:inputText id="autor"
+                                         value="#{indexController.libroSeleccionado.autor}"
+                                         required="true" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="genero">Genero</p:outputLabel>
+                            <p:inputText id="genero"
+                                         value="#{indexController.libroSeleccionado.genero}"
+                                         required="true" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="cantidad">Cantidad</p:outputLabel>
+                            <p:inputText id="cantidad"
+                                         value="#{indexController.libroSeleccionado.cantidad}"
+                                         required="true" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="ubicacion">Ubicacion</p:outputLabel>
+                            <p:inputText id="ubicacion"
+                                         value="#{indexController.libroSeleccionado.ubicacion}"
+                                         required="true" />
+                        </div>
+                    </p:outputPanel>
+                    <f:fecet name="footer">
+                        <p:commandButton value="Guardar" icon="pi pi-check"
+                        actionListener="#{indexController.guardarLibro}"
+                        process="ventana-libro @this"
+                        />
+                    </f:fecet>
+                </p:dialog>
+
+            </h:form>
+            <!--            modal-->
+        </div>
     </h:body>
-    </h:html>
+</h:html>
