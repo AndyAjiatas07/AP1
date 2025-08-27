@@ -20,7 +20,7 @@ import java.util.List;
 @Component
 //Getter y Seters de lombok
 @Data
-public class IndexController {
+public class gestionLibrosController {
 
 
 
@@ -28,7 +28,7 @@ public class IndexController {
     ILibroService libroService;
     private List<Libro> libros;
     private Libro libroSeleccionado;
-    private static Logger logger = LoggerFactory.getLogger(IndexController.class);
+    private static Logger logger = LoggerFactory.getLogger(gestionLibrosController.class);
 
     @PostConstruct
     public void init(){

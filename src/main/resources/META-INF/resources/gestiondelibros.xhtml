@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<h:html xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Gestion de libro</title>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css"/>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex/themes/primeone-dark.css"/>
+    </h:head>
+    <h:body>
+        <div class="card">
+            <h:form id="formulario-libros">
+                <p:growl id="mensaje-emergente" showDetails="true"/>
+                <!--                barra de menu-->
+                <div class="card">
+                    <p:menubar>
+                        <!--                        boton de actualizar-->
+                        <p:menuitem value="Inicio" icon="pi pi-fw pi-home"
+                                    styleclass="ui-button-success"
+                                    onclick="window.location.href = '/index.xhtml';"/>
+
+                        <p:menuitem value="Visualizacion de Libros" icon="pi pi-fw pi-eye"
+                                    styleclass="ui-button-info ui-button-text-icon-left"
+                                    onclick="window.location.href = '/vistadelibros.xhtml';"/>
+
+                        <p:menuitem value="Nuevo Libro" icon="pi pi-fw pi-plus"
+                        actionListener="#{gestionLibrosController.agregarLibro}"
+                        update=":formulario-libros:ventana-libro @this"
+                                    oncomplete="PF('ventanaModalLibro').show()"
+                        />
+
+                    </p:menubar>
+
+                </div>
+                <!--            tabla de libro-->
+                <div class="card">
+                    <p:dataTable value="#{gestionLibrosController.libros}" var="libro"
+                                 id="tabla-libros" widgetVar="libroTabla">
+                        <f:facet name="header">
+                            <div class="flex justify-content-center flex-wrap
+                                        card-container yellow -container">
+                                <div class="flex align-items-center justify-content-center
+                                            w-20rem h4rem bg-yellow-500 font-bold m-2
+                                            text-gray-900 border-round">
+                                    <h3>Gestion de Libros - nexus</h3>
+                                </div>
+                            </div>
+                        </f:facet>
+
+                        <p:column headerText="ID">
+                            <h:outputText value="#{libro.codigoLibro}"/>
+                        </p:column>
+                        <p:column headerText="Titulo">
+                            <h:outputText value="#{libro.titulo}"/>
+                        </p:column>
+                        <p:column headerText="Autor">
+                            <h:outputText value="#{libro.autor}"/>
+                        </p:column>
+                        <p:column headerText="Genero">
+                            <h:outputText value="#{libro.genero}"/>
+                        </p:column>
+                        <p:column headerText="Cantidad">
+                            <h:outputText value="#{libro.cantidad}"/>
+                        </p:column>
+                        <p:column headerText="Ubicacion">
+                            <h:outputText value="#{libro.ubicacion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:commandButton value="Editar" icon="pi pi-pencil"
+                                             update=":formulario-modal:ventana-libro"
+                                             process="@this"
+                                             oncomplete="PF('ventanaModalLibro').show()"
+                                             class="ui-button-primary"
+                                             style="margin-right:.5rem">
+                            <f:setPropertyActionListener
+                            value="#{libro}"
+                            target="#{gestionLibrosController.libroSeleccionado}"/>
+                                <p:resetInput target="formulario-modal:ventana-libro"/>
+
+
+
+                            </p:commandButton>
+
+                            <p:commandButton value="Eliminar"
+                                             icon="pi pi-trash"
+                                             class="ui-button-danger"
+                                             process="@this"
+                                             oncomplete="PF('ventanaEliminarLibro').show()">
+                                <f:setPropertyActionListener
+                                        value="#{libro}"
+                                        target="#{gestionLibrosController.libroSeleccionado}" />
+                            </p:commandButton>
+
+                        </p:column>
+                    </p:dataTable>
+                </div>
+
+            </h:form>
+            <h:form id="formulario-modal">
+                <p:dialog header="Detalle Libros" showEffect="fade" modal="true" widgetVar="ventanaModalLibro" responsive="true">
+                    <p:outputPanel id="ventana-libro" class="ui-fluid">
+                        <div class="field">
+                            <p:outputLabel for="titulo">Titulo</p:outputLabel>
+                            <p:inputText id="titulo"
+                                         value="#{gestionLibrosController.libroSeleccionado.titulo}"
+                                         required="true" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="autor">Autor</p:outputLabel>
+                            <p:inputText id="autor"
+                                         value="#{gestionLibrosController.libroSeleccionado.autor}"
+                                         required="true" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="genero">Genero</p:outputLabel>
+                            <p:inputText id="genero"
+                                         value="#{gestionLibrosController.libroSeleccionado.genero}"
+                                         required="true" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="cantidad">Cantidad</p:outputLabel>
+                            <p:inputText id="cantidad"
+                                         value="#{gestionLibrosController.libroSeleccionado.cantidad}"
+                                         required="true" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="ubicacion">Ubicacion</p:outputLabel>
+                            <p:inputText id="ubicacion"
+                                         value="#{gestionLibrosController.libroSeleccionado.ubicacion}"
+                                         required="true" />
+                        </div>
+                    </p:outputPanel>
+                    <f:facet name="footer">
+                        <p:commandButton value="Guardar"
+                                         icon="pi pi-check"
+                                         process="ventana-libro @this"
+                                         actionListener="#{gestionLibrosController.guardarLibro}"
+                                         oncomplete="PF('ventanaModalLibro').hide()"/>
+                        <p:commandButton value="Cancelar" icon="pi pi-times"
+                                         onclick="PF('ventanaModalLibro').hide()"
+                                         class="ui-button-secondary" type="button"/>
+                    </f:facet>
+                </p:dialog>
+                    <p:confirmDialog
+                            widgetVar="ventanaEliminarLibro"
+                            showEffect="fade"
+                            width="300"
+                            message="Desea eliminar el libro?"
+                            header="Confirmar" severity="warn">
+                        <p:commandButton value="Si" icon="pi pi-check"
+                                         process="@this"
+                                         actionListener="#{gestionLibrosController.eliminarLibro}"
+                                         oncomplete="PF('ventanaEliminarLibro').hide()"/>
+                        <p:commandButton value="No" icon="pi pi-times"
+                                         onClick="PF('ventanaEliminarLibro').hide()"
+                                         styleClass="ui-button-secondary"
+                                         type="button"/>
+
+                    </p:confirmDialog>
+            </h:form>
+            <!--            modal-->
+        </div>
+    </h:body>
+</h:html>

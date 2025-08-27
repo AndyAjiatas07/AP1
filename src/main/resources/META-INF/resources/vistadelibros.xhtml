@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<h:html xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Visualizacion de Libros</title>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css"/>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex/themes/primeone-dark.css"/>
+    </h:head>
+    <h:body>
+        <div class="card">
+            <h:form id="formulario-libros">
+                <p:growl id="mensaje-emergente" showDetails="true"/>
+                <!--                barra de menu-->
+                <div class="card">
+                    <p:menubar>
+                        <!--                        boton de actualizar-->
+                        <p:menuitem value="Inicio" icon="pi pi-fw pi-home"
+                                    styleclass="ui-button-success"
+                                    onclick="window.location.href = '/index.xhtml';"/>
+
+                        <p:menuitem value="Gestion de Libros" icon="pi pi-fw pi-book"
+                                    styleclass="ui-button-success"
+                                    onclick="window.location.href = '/gestiondelibros.xhtml';"/>
+                    </p:menubar>
+
+                </div>
+                <!--            tabla de libro-->
+                <div class="card">
+                    <p:dataTable value="#{gestionLibrosController.libros}" var="libro"
+                                 id="tabla-libros" widgetVar="libroTabla">
+                        <f:facet name="header">
+                            <div class="flex justify-content-center flex-wrap
+                                        card-container yellow -container">
+                                <div class="flex align-items-center justify-content-center
+                                            w-20rem h4rem bg-yellow-500 font-bold m-2
+                                            text-gray-900 border-round">
+                                    <h3>Visualizacion de Libros - nexus</h3>
+                                </div>
+                            </div>
+                        </f:facet>
+
+                        <p:column headerText="ID">
+                            <h:outputText value="#{libro.codigoLibro}"/>
+                        </p:column>
+                        <p:column headerText="Titulo">
+                            <h:outputText value="#{libro.titulo}"/>
+                        </p:column>
+                        <p:column headerText="Autor">
+                            <h:outputText value="#{libro.autor}"/>
+                        </p:column>
+                        <p:column headerText="Genero">
+                            <h:outputText value="#{libro.genero}"/>
+                        </p:column>
+                        <p:column headerText="Cantidad">
+                            <h:outputText value="#{libro.cantidad}"/>
+                        </p:column>
+                        <p:column headerText="Ubicacion">
+                            <h:outputText value="#{libro.ubicacion}"/>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </h:form>
+        </div>
+    </h:body>
+</h:html>
